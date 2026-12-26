@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZcmTvv’s Free Plugins</title>
+<meta name="claude:search" content="A free Minecraft plugin store by ZcmTvv. Visitors search and filter Paper and Spigot plugins and download them when files are available. Blocky inventory-style design.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:light;--bg:#dfe6da;--slot:#c6cfc0;--card:#f4f7f1;--ink:#1d2a20;--soft:#4c5b4f;--grass:#2f7d32;--on:#fff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171d19;--slot:#0f1411;--card:#232c26;--ink:#e8efe6;--soft:#a9b8ab;--grass:#6fcf5f;--on:#0f1411}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171d19;--slot:#0f1411;--card:#232c26;--ink:#e8efe6;--soft:#a9b8ab;--grass:#6fcf5f;--on:#0f1411}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:24px 16px 48px}
+h1,h2{font-family:'Pixelify Sans',monospace;margin:0}
+h1{font-size:clamp(2.2rem,9vw,3.8rem);line-height:1.05}
+p{margin:8px 0;color:var(--soft)}
+input,button,.dl{font:700 15px 'Nunito Sans',system-ui,sans-serif;border:2px solid var(--ink);padding:9px 14px;background:var(--card);color:var(--ink)}
+input{width:100%;margin:16px 0 10px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+button[aria-pressed="true"],a.dl{background:var(--grass);color:var(--on)}
+button{cursor:pointer}
+#list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+article{background:var(--card);border:4px solid var(--slot);padding:14px;display:flex;flex-direction:column}
+h2{font-size:1.35rem;display:flex;gap:10px;align-items:center}
+h2 span{background:var(--slot);width:44px;height:44px;display:grid;place-items:center;flex:none;font-size:1.4rem}
+article p{flex:1}
+.dl{display:block;text-align:center;text-decoration:none}
+span.dl{border-style:dashed;color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<h1>ZcmTvv’s free plugins</h1>
+<p>Plugins for Paper and Spigot Minecraft servers. All free.</p>
+<input id="q" type="search" placeholder="Search plugins" aria-label="Search plugins">
+<nav id="tags"></nav>
+<div id="list"></div>
+<p>To install, put the .jar file in your server’s plugins folder, then restart the server.</p>
+</main>
+<script>
+// Add a download link as the last item, e.g. 'https://github.com/you/repo/releases/...'
+const P=[
+['👑','KOTH','PvP','King of the Hill events with a boss bar, scheduled starts and rewards.','https://github.com/zodemar45-source/bounty-plugin2.0/releases/download/v1.0.3/KOTH.jar'],
+['🎯','Bounty','PvP','Automatic bounties on random or high-killstreak players, with rewards.','https://github.com/zodemar45-source/bounty-plugin2.0/releases/download/v1.0.3/Bounty.jar'],
+['⚔️','AbilitySwords','Combat','Seven netherite swords with shift + right-click abilities.',''],
+['🌌','LegendryCosmicSwords','Combat','Five craft-once swords with abilities and a resource pack.',''],
+['🏅','TierPlugin','PvP','Elo tiers from LT5 to HT1 with rank-up animation.',''],
+['🏆','Leaderboard','Server','Floating hologram leaderboards with a built-in clan system.',''],
+['🎲','RTP + Shards','Server','Random teleport with a queue, and a shards currency and shop.',''],
+['📋','TabCore','Server','A separate TAB list and scoreboard for each world.',''],
+['🌍','WorldPluginManager','Server','Per-world config profiles for your other plugins.',''],
+['🧰','Ezallinone','Utility','Handy features in one bundle, including sethome and veinminer.',''],
+['📦','EZShulker','Utility','An easier shulker box recipe with an in-game recipe view.',''],
+['⚙️','SetThings','Utility','Dialog menus, playtime ranks and mentions.','']
+];
+let tag='All';const $=id=>document.getElementById(id);
+function draw(){
+ const s=$('q').value.toLowerCase();
+ $('tags').innerHTML=['All','Combat','PvP','Server','Utility'].map(t=>`<button aria-pressed="${t===tag}">${t}</button>`).join('');
+ $('list').innerHTML=P.filter(p=>(tag==='All'||p[2]===tag)&&(p[1]+p[3]).toLowerCase().includes(s)).map(p=>`<article><h2><span>${p[0]}</span>${p[1]}</h2><p>${p[3]}</p>${p[4]?`<a class="dl" href="${p[4]}" target="_blank" rel="noopener">Download free</a>`:'<span class="dl">Download coming soon</span>'}</article>`).join('')||'<p>No plugins match. Try another word.</p>';
+}
+$('q').oninput=draw;
+$('tags').onclick=e=>{if(e.target.tagName==='BUTTON'){tag=e.target.textContent;draw()}};
+draw();
+</script>
+</body>
+</html>
